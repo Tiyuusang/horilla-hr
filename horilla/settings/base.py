@@ -37,6 +37,14 @@ CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
 HORILLA_ENV = env("HORILLA_ENV", default="")
 REDIS_URL = env("REDIS_URL", default=None)
 
+# AI recruitment uses an OpenAI-compatible endpoint. Resume text is redacted
+# before it leaves Horilla; the API key is read only from the environment.
+AI_RECRUITMENT_PROVIDER = env("AI_RECRUITMENT_PROVIDER", default="deepseek")
+AI_RECRUITMENT_API_KEY = env("DEEPSEEK_API_KEY", default="")
+AI_RECRUITMENT_API_BASE = env("DEEPSEEK_API_BASE", default="https://api.deepseek.com")
+AI_RECRUITMENT_MODEL = env("DEEPSEEK_MODEL", default="deepseek-v4-flash")
+AI_RECRUITMENT_TIMEOUT_SECONDS = env.int("AI_RECRUITMENT_TIMEOUT_SECONDS", default=30)
+
 # Default site ID for django.contrib.sites framework.
 SITE_ID = 1
 
@@ -69,6 +77,7 @@ INSTALLED_APPS = [
     "base",
     "employee",
     "recruitment",
+    "ai_recruitment.apps.AIRecruitmentConfig",
     "leave",
     "pms",
     "onboarding",

@@ -110,6 +110,22 @@ For production deployment guides including Nginx, Apache, and cloud platforms:
 ### 📖 [Deployment Guide → docs.horilla.com/technical/v2.0/doc/deployment/nginx-gunicorn](https://docs.horilla.com/technical/v2.0/doc/deployment/nginx-gunicorn)
 
 
+## 🤖 AI Recruitment Copilot
+
+This fork includes a privacy-first `ai_recruitment` extension for resume
+screening and candidate self-booking:
+
+- PDF, DOCX, and TXT resume parsing with file-size and archive-safety limits
+- direct-identifier redaction before any configured AI request
+- deterministic 100-point scoring with required-condition caps and evidence
+- optional DeepSeek explanations, interview questions, and invitation drafts
+- human review decisions and metadata-only AI request audit logs
+- expiring, single-use candidate booking links that create Horilla interviews
+
+The extension deliberately does **not** log in to, scrape, or send messages on
+BOSS Zhipin. HR copies the generated invitation or link and sends it manually.
+See [AI recruitment setup and safeguards](docs/ai-recruitment.md).
+
 ## 🤝 Contributing
 
 We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.

@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+{% block content %}
+<main class="oh-wrapper" style="padding:24px; max-width:850px;">
+  <div class="oh-card"><div class="oh-card__body">
+    <h1 class="oh-main__titlebar-title">预约链接已生成</h1>
+    <p>候选人：{{ candidate.name }}</p>
+    <p>链接将在 {{ link.expires_at }} 到期，成功预约一次后立即失效。</p>
+    {% if invitation %}<label class="oh-label">建议邀约话术</label><textarea class="oh-input w-100" rows="5" readonly>{{ invitation }}</textarea>{% endif %}
+    <label class="oh-label mt-3">预约链接</label>
+    <textarea id="booking-url" class="oh-input w-100" rows="3" readonly>{{ booking_url }}</textarea>
+    <button class="oh-btn oh-btn--secondary mt-3" type="button" onclick="navigator.clipboard.writeText(document.getElementById('booking-url').value)">复制链接</button>
+    <p class="text-muted mt-2">请由 HR 复制到 BOSS 直聘并亲自点击发送；系统不会自动操作 BOSS。</p>
+  </div></div>
+</main>
+{% endblock content %}
+

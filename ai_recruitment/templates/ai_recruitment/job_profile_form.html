@@ -1,0 +1,37 @@
+{% extends "index.html" %}
+{% block content %}
+<main class="oh-wrapper" style="padding:24px; max-width: 1200px;">
+  <h1 class="oh-main__titlebar-title">AI 评分方案</h1>
+  <p class="text-muted">权重必须合计 100。必选条件未满足时，总分会被封顶为 59。</p>
+  <div class="row">
+    <section class="col-lg-7">
+      <form method="post" class="oh-card">
+        {% csrf_token %}
+        <div class="oh-card__body">
+          {{ form.non_field_errors }}
+          {% for field in form %}
+          <div class="oh-input-group mb-3">
+            <label class="oh-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="oh-alert oh-alert--danger">{{ error }}</div>{% endfor %}
+          </div>
+          {% endfor %}
+          <button class="oh-btn oh-btn--secondary" type="submit">保存评分方案</button>
+        </div>
+      </form>
+    </section>
+    <aside class="col-lg-5">
+      <div class="oh-card mb-3"><div class="oh-card__body">
+        <h2 class="oh-card__title">已有方案</h2>
+        <ul>
+        {% for profile in profiles %}
+          <li><a href="?profile={{ profile.id }}">{{ profile.name }}</a> · {{ profile.recruitment }}</li>
+        {% empty %}<li>暂无</li>{% endfor %}
+        </ul>
+      </div></div>
+      <details class="oh-card"><summary class="oh-card__body"><strong>评分规则 JSON 示例</strong></summary><pre style="white-space:pre-wrap; padding:16px; max-height:480px; overflow:auto;">{{ criteria_example }}</pre></details>
+    </aside>
+  </div>
+</main>
+{% endblock content %}
+
