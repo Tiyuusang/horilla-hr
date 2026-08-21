@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{% block content %}
+<main class="oh-wrapper" style="padding:24px; max-width:1100px;">
+  <h1 class="oh-main__titlebar-title">可预约面试时间</h1>
+  <div class="row">
+    <section class="col-lg-5">
+      <form method="post" class="oh-card"><div class="oh-card__body">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="oh-btn oh-btn--secondary" type="submit">添加时间</button>
+      </div></form>
+    </section>
+    <section class="col-lg-7">
+      <div class="oh-card"><div class="oh-card__body">
+        <h2 class="oh-card__title">未来时间</h2>
+        <ul>
+        {% for slot in slots %}
+          <li>{{ slot.starts_at }} · {{ slot.duration_minutes }} 分钟 · {{ slot.interviewer }} · {% if slot.is_booked %}已预约 {{ slot.booked_candidate }}{% else %}可预约{% endif %}</li>
+        {% empty %}<li>暂无</li>{% endfor %}
+        </ul>
+      </div></div>
+    </section>
+  </div>
+</main>
+{% endblock content %}
+

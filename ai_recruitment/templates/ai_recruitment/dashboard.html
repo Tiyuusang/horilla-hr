@@ -1,0 +1,93 @@
+{% extends "index.html" %}
+{% load i18n %}
+{% block content %}
+<main class="oh-wrapper" style="padding: 24px;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1 class="oh-main__titlebar-title">AI 招聘副驾驶</h1>
+      <p class="text-muted">固定规则负责评分，AI 只解释和生成辅助内容，最终结论由 HR 确认。</p>
+    </div>
+    <div>
+      <a class="oh-btn oh-btn--secondary" href="{% url 'ai-job-profile' %}">评分方案</a>
+      <a class="oh-btn oh-btn--secondary" href="{% url 'ai-slot-create' %}">面试时间</a>
+    </div>
+  </div>
+
+  <section class="oh-card mb-4">
+    <div class="oh-card__body">
+      <h2 class="oh-card__title">候选人</h2>
+      <div class="oh-sticky-table">
+        <div class="oh-sticky-table__table">
+          <div class="oh-sticky-table__thead">
+            <div class="oh-sticky-table__tr">
+              <div class="oh-sticky-table__th">候选人</div>
+              <div class="oh-sticky-table__th">岗位</div>
+              <div class="oh-sticky-table__th">阶段</div>
+              <div class="oh-sticky-table__th">操作</div>
+            </div>
+          </div>
+          <div class="oh-sticky-table__tbody">
+            {% for candidate in candidates %}
+            <div class="oh-sticky-table__tr">
+              <div class="oh-sticky-table__td">{{ candidate.name }}</div>
+              <div class="oh-sticky-table__td">{{ candidate.recruitment_id }}</div>
+              <div class="oh-sticky-table__td">{{ candidate.stage_id|default:"—" }}</div>
+              <div class="oh-sticky-table__td d-flex gap-2">
+                {% if candidate.recruitment_id_id in profile_recruitment_ids %}
+                <form method="post" action="{% url 'ai-analyze-candidate' candidate.id %}">
+                  {% csrf_token %}
+                  <button class="oh-btn oh-btn--secondary oh-btn--shadow" type="submit">分析简历</button>
+                </form>
+                {% else %}
+                <a href="{% url 'ai-job-profile' %}" class="oh-btn oh-btn--light-bkg">先建评分方案</a>
+                {% endif %}
+                <form method="post" action="{% url 'ai-create-booking-link' candidate.id %}">
+                  {% csrf_token %}
+                  <button class="oh-btn oh-btn--light-bkg" type="submit">生成预约链接</button>
+                </form>
+              </div>
+            </div>
+            {% empty %}
+            <p class="p-3 text-muted">Horilla 中还没有候选人。</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oh-card">
+    <div class="oh-card__body">
+      <h2 class="oh-card__title">最近分析</h2>
+      {% for analysis in analyses %}
+      <article class="oh-card mb-3" style="border-left: 5px solid {% if analysis.score >= 80 %}#16a34a{% elif analysis.score >= 60 %}#f59e0b{% else %}#dc2626{% endif %};">
+        <div class="oh-card__body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <strong>{{ analysis.candidate.name }}</strong>
+              <span class="text-muted"> · {{ analysis.candidate.recruitment_id }}</span>
+            </div>
+            <strong style="font-size: 1.4rem;">{{ analysis.score }}/100</strong>
+          </div>
+          <p>{{ analysis.rationale.ai_summary|default:"已完成固定规则评分；未配置 AI 时仍可使用。" }}</p>
+          <div class="row">
+            <div class="col-md-6">
+              <strong>优势</strong>
+              <ul>{% for item in analysis.rationale.strengths %}<li>{{ item }}</li>{% empty %}<li>请查看评分明细</li>{% endfor %}</ul>
+            </div>
+            <div class="col-md-6">
+              <strong>风险 / 待核实</strong>
+              <ul>{% for item in analysis.rationale.risks %}<li>{{ item }}</li>{% empty %}<li>暂无</li>{% endfor %}</ul>
+            </div>
+          </div>
+          <a class="oh-btn oh-btn--secondary" href="{% url 'ai-review-analysis' analysis.id %}">人工复核</a>
+        </div>
+      </article>
+      {% empty %}
+      <p class="text-muted">还没有分析记录。</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock content %}
+
